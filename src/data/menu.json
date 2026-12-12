@@ -1,23 +1,39 @@
 {
+  "restaurante": {
+    "nombre": "La Buena Mesa",
+    "lema": "Cocina Peruana Contemporánea"
+  },
   "categorias": [
     {
       "nombre": "Entradas",
       "platos": [
         {
           "id": "tequenos",
-          "nombre": "Tequeños",
-          "descripcion": "6 unidades con salsa de ají",
-          "precio": 15,
-          "caracteristicas": ["para compartir"],
-          "alergenos": ["lactosa", "gluten"]
+          "nombre": "Tequeños de la Casa",
+          "descripcion": "Seis bocados de masa fina rellenos de queso andino, acompañados de crema de ají amarillo.",
+          "precio": 18,
+          "imagen": "https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?w=900&q=80&auto=format&fit=crop",
+          "caracteristicas": ["Para compartir"],
+          "alergenos": ["Lactosa", "Gluten"],
+          "destacado": "Del chef"
         },
         {
           "id": "anticuchos",
-          "nombre": "Anticuchos",
-          "descripcion": "2 palitos de corazón con papa dorada",
-          "precio": 18,
-          "caracteristicas": ["a la parrilla"],
-          "alergenos": []
+          "nombre": "Anticuchos de Corazón",
+          "descripcion": "Dos brochetas marinadas en ají panca, servidas con papa dorada y salsa huancaína.",
+          "precio": 22,
+          "imagen": "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=900&q=80&auto=format&fit=crop",
+          "caracteristicas": ["A la parrilla"],
+          "alergenos": ["Lactosa"]
+        },
+        {
+          "id": "causa",
+          "nombre": "Causa Limeña",
+          "descripcion": "Papa amarilla prensada con limón y ají, rellena de pollo y palta.",
+          "precio": 24,
+          "imagen": "https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=900&q=80&auto=format&fit=crop",
+          "caracteristicas": ["Tradicional"],
+          "alergenos": ["Lactosa"]
         }
       ]
     },
@@ -27,26 +43,62 @@
         {
           "id": "lomo",
           "nombre": "Lomo Saltado",
-          "descripcion": "Con papas fritas y arroz blanco",
-          "precio": 32,
-          "caracteristicas": ["criollo"],
-          "alergenos": ["soya"]
+          "descripcion": "Corte fino de lomo salteado al wok con cebolla, tomate y ají, papas fritas y arroz blanco.",
+          "precio": 42,
+          "imagen": "https://images.unsplash.com/photo-1544025162-d76694265947?w=900&q=80&auto=format&fit=crop",
+          "caracteristicas": ["Plato bandera"],
+          "alergenos": ["Soya"],
+          "destacado": "Favorito"
         },
         {
           "id": "pizza",
           "nombre": "Pizza Margarita",
-          "descripcion": "Salsa de tomate, mozzarella y albahaca fresca",
-          "precio": 28,
-          "caracteristicas": ["vegetariana"],
-          "alergenos": ["lactosa", "gluten"]
+          "descripcion": "Masa de fermentación lenta, pomodoro italiano, mozzarella fresca y albahaca del huerto.",
+          "precio": 36,
+          "imagen": "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=900&q=80&auto=format&fit=crop",
+          "caracteristicas": ["Vegetariana"],
+          "alergenos": ["Lactosa", "Gluten"]
         },
         {
           "id": "aji",
           "nombre": "Ají de Gallina",
-          "descripcion": "Con arroz y papa sancochada",
-          "precio": 28,
-          "caracteristicas": ["criollo", "picante suave"],
-          "alergenos": ["lactosa", "gluten"]
+          "descripcion": "Pechuga deshilachada en crema de ají amarillo y pan, servida con papa sancochada y arroz.",
+          "precio": 38,
+          "imagen": "https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=900&q=80&auto=format&fit=crop",
+          "caracteristicas": ["Criollo"],
+          "alergenos": ["Lactosa", "Gluten"]
+        },
+        {
+          "id": "salmon",
+          "nombre": "Salmón a la Plancha",
+          "descripcion": "Filete de salmón con costra de ajonjolí, puré de camote y reducción de maracuyá.",
+          "precio": 52,
+          "imagen": "https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=900&q=80&auto=format&fit=crop",
+          "caracteristicas": ["Del mar"],
+          "alergenos": ["Pescado", "Sésamo"]
+        }
+      ]
+    },
+    {
+      "nombre": "Postres",
+      "platos": [
+        {
+          "id": "suspiro",
+          "nombre": "Suspiro a la Limeña",
+          "descripcion": "Manjar blanco de vainilla coronado con merengue al oporto y canela molida.",
+          "precio": 20,
+          "imagen": "https://images.unsplash.com/photo-1551024506-0bccd828d307?w=900&q=80&auto=format&fit=crop",
+          "caracteristicas": ["Dulce tradicional"],
+          "alergenos": ["Lactosa", "Huevo"]
+        },
+        {
+          "id": "torta-chocolate",
+          "nombre": "Torta de Chocolate 70%",
+          "descripcion": "Bizcocho húmedo con ganache de cacao peruano y helado de vainilla de Madagascar.",
+          "precio": 24,
+          "imagen": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=900&q=80&auto=format&fit=crop",
+          "caracteristicas": ["Intenso"],
+          "alergenos": ["Lactosa", "Gluten", "Huevo"]
         }
       ]
     },
@@ -55,19 +107,21 @@
       "platos": [
         {
           "id": "chicha",
-          "nombre": "Chicha Morada",
-          "descripcion": "Vaso 350 ml",
-          "precio": 6,
-          "caracteristicas": ["sin alcohol"],
+          "nombre": "Chicha Morada Artesanal",
+          "descripcion": "Preparada con maíz morado, piña, canela y clavo. Vaso de 350 ml.",
+          "precio": 10,
+          "imagen": "https://images.unsplash.com/photo-1544145945-f90425340c7e?w=900&q=80&auto=format&fit=crop",
+          "caracteristicas": ["Sin alcohol"],
           "alergenos": []
         },
         {
           "id": "cerveza",
           "nombre": "Cerveza Artesanal",
-          "descripcion": "Botella 330 ml",
-          "precio": 12,
-          "caracteristicas": ["con alcohol"],
-          "alergenos": ["gluten"]
+          "descripcion": "Rubia de producción local. Botella de 330 ml, servida bien fría.",
+          "precio": 16,
+          "imagen": "https://images.unsplash.com/photo-1608270586620-248524c67de9?w=900&q=80&auto=format&fit=crop",
+          "caracteristicas": ["Con alcohol"],
+          "alergenos": ["Gluten"]
         }
       ]
     }

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ref, onValue, update, remove } from 'firebase/database';
-import { db } from '../services/firebase';
+import { db } from '../service/firebase';
 
 const estadoColor = {
   pendiente: 'bg-amber-100 text-amber-800 border-amber-300',
