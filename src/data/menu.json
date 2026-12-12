@@ -1,0 +1,75 @@
+{
+  "categorias": [
+    {
+      "nombre": "Entradas",
+      "platos": [
+        {
+          "id": "tequenos",
+          "nombre": "Tequeños",
+          "descripcion": "6 unidades con salsa de ají",
+          "precio": 15,
+          "caracteristicas": ["para compartir"],
+          "alergenos": ["lactosa", "gluten"]
+        },
+        {
+          "id": "anticuchos",
+          "nombre": "Anticuchos",
+          "descripcion": "2 palitos de corazón con papa dorada",
+          "precio": 18,
+          "caracteristicas": ["a la parrilla"],
+          "alergenos": []
+        }
+      ]
+    },
+    {
+      "nombre": "Principales",
+      "platos": [
+        {
+          "id": "lomo",
+          "nombre": "Lomo Saltado",
+          "descripcion": "Con papas fritas y arroz blanco",
+          "precio": 32,
+          "caracteristicas": ["criollo"],
+          "alergenos": ["soya"]
+        },
+        {
+          "id": "pizza",
+          "nombre": "Pizza Margarita",
+          "descripcion": "Salsa de tomate, mozzarella y albahaca fresca",
+          "precio": 28,
+          "caracteristicas": ["vegetariana"],
+          "alergenos": ["lactosa", "gluten"]
+        },
+        {
+          "id": "aji",
+          "nombre": "Ají de Gallina",
+          "descripcion": "Con arroz y papa sancochada",
+          "precio": 28,
+          "caracteristicas": ["criollo", "picante suave"],
+          "alergenos": ["lactosa", "gluten"]
+        }
+      ]
+    },
+    {
+      "nombre": "Bebidas",
+      "platos": [
+        {
+          "id": "chicha",
+          "nombre": "Chicha Morada",
+          "descripcion": "Vaso 350 ml",
+          "precio": 6,
+          "caracteristicas": ["sin alcohol"],
+          "alergenos": []
+        },
+        {
+          "id": "cerveza",
+          "nombre": "Cerveza Artesanal",
+          "descripcion": "Botella 330 ml",
+          "precio": 12,
+          "caracteristicas": ["con alcohol"],
+          "alergenos": ["gluten"]
+        }
+      ]
+    }
+  ]
+}

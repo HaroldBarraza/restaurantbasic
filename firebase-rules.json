@@ -1,0 +1,11 @@
+{
+  "rules": {
+    "pedidos": {
+      ".read": true,
+      "$pedidoId": {
+        ".write": "!data.exists() || newData.exists()",
+        ".validate": "newData.hasChildren(['mesa','items','estado','creadoEn']) && newData.child('mesa').isNumber() && newData.child('estado').isString() && newData.child('items').hasChildren()"
+      }
+    }
+  }
+}
