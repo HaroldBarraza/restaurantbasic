@@ -1,12 +1,12 @@
-import { useState, useMemo, useRef, useEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { ref, push, set } from 'firebase/database';
-import { db } from '../service/firebase';
-import MENU from '../data/menu.json';
+import { useState, useMemo, useRef, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
+import { ref, push, set } from "firebase/database";
+import { db } from "../service/firebase";
+import MENU from "../data/menu.json";
 
 export default function MenuPage() {
   const [params] = useSearchParams();
-  const mesaUrl = params.get('mesa');
+  const mesaUrl = params.get("mesa");
 
   const [mesa, setMesa] = useState(mesaUrl ? parseInt(mesaUrl, 10) : null);
   const [cart, setCart] = useState({});
@@ -16,7 +16,6 @@ export default function MenuPage() {
   const [activeCat, setActiveCat] = useState(MENU.categorias[0]?.nombre);
   const catRefs = useRef({});
 
-  /* Sincronizar categoría activa con scroll */
   useEffect(() => {
     const onScroll = () => {
       const positions = MENU.categorias.map((c) => ({
@@ -26,15 +25,15 @@ export default function MenuPage() {
       const visible = positions.filter((p) => p.top <= 120).pop();
       if (visible) setActiveCat(visible.nombre);
     };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   const scrollToCat = (nombre) => {
     const el = catRefs.current[nombre];
     if (el) {
       const y = el.getBoundingClientRect().top + window.scrollY - 80;
-      window.scrollTo({ top: y, behavior: 'smooth' });
+      window.scrollTo({ top: y, behavior: "smooth" });
     }
   };
 
@@ -46,7 +45,7 @@ export default function MenuPage() {
         [plato.id]: {
           plato,
           cantidad: (cur?.cantidad || 0) + 1,
-          notas: cur?.notas || '',
+          notas: cur?.notas || "",
         },
       };
     });
@@ -63,7 +62,9 @@ export default function MenuPage() {
     });
 
   const setNotas = (id, notas) =>
-    setCart((prev) => (prev[id] ? { ...prev, [id]: { ...prev[id], notas } } : prev));
+    setCart((prev) =>
+      prev[id] ? { ...prev, [id]: { ...prev[id], notas } } : prev,
+    );
 
   const items = useMemo(() => Object.values(cart), [cart]);
   const total = items.reduce((s, i) => s + i.plato.precio * i.cantidad, 0);
@@ -73,39 +74,43 @@ export default function MenuPage() {
     if (!mesa || count === 0 || sending) return;
     setSending(true);
     try {
-      const orderRef = push(ref(db, 'pedidos'));
+      const orderRef = push(ref(db, "pedidos"));
       await set(orderRef, {
         mesa,
         items: items.map((i) => ({
           nombre: i.plato.nombre,
           cantidad: i.cantidad,
-          notas: i.notas || '',
+          notas: i.notas || "",
           precio: i.plato.precio,
         })),
-        estado: 'pendiente',
+        estado: "pendiente",
+        pagado: false,
         creadoEn: Date.now(),
       });
       setCart({});
       setCartOpen(false);
       setSent(true);
     } catch (err) {
-      console.error('[ERROR enviar]', err);
-      alert(`Error: ${err.message || 'desconocido'}`);
+      console.error("[ERROR enviar]", err);
+      alert(`Error: ${err.message || "desconocido"}`);
     } finally {
       setSending(false);
     }
   };
 
-  /* --- Selector de mesa (fallback sin QR) --- */
   if (!mesa) {
     return (
       <div className="min-h-screen bg-cream flex items-center justify-center p-6">
         <div className="bg-white w-full max-w-md p-10 border border-stone-200">
           <div className="text-center mb-8">
-            <div className="text-[10px] tracking-[0.4em] uppercase text-gold mb-3">Bienvenido</div>
-            <h1 className="font-serif text-3xl text-ink">{MENU.restaurante?.nombre || 'Carta'}</h1>
+            <div className="text-[10px] tracking-[0.4em] uppercase text-gold mb-3">
+              Bienvenido
+            </div>
+            <h1 className="font-serif text-3xl text-ink">
+              {MENU.restaurante?.nombre || "Carta"}
+            </h1>
             <p className="text-xs tracking-[0.2em] uppercase text-stone-500 mt-2">
-              {MENU.restaurante?.lema || 'Selecciona tu mesa'}
+              {MENU.restaurante?.lema || "Selecciona tu mesa"}
             </p>
           </div>
           <p className="text-xs tracking-[0.2em] uppercase text-stone-400 text-center mb-4">
@@ -127,20 +132,34 @@ export default function MenuPage() {
     );
   }
 
-  /* --- Confirmación de pedido enviado --- */
   if (sent) {
     return (
       <div className="min-h-screen bg-cream flex items-center justify-center p-6">
         <div className="text-center max-w-md">
           <div className="w-20 h-20 border border-gold rounded-full flex items-center justify-center mx-auto mb-8">
-            <svg className="w-10 h-10 text-gold" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+            <svg
+              className="w-10 h-10 text-gold"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M4.5 12.75l6 6 9-13.5"
+              />
             </svg>
           </div>
-          <div className="text-[10px] tracking-[0.4em] uppercase text-gold mb-3">Pedido recibido</div>
-          <h2 className="font-serif text-3xl text-ink mb-4">Gracias por su preferencia</h2>
+          <div className="text-[10px] tracking-[0.4em] uppercase text-gold mb-3">
+            Pedido recibido
+          </div>
+          <h2 className="font-serif text-3xl text-ink mb-4">
+            Gracias por su preferencia
+          </h2>
           <p className="text-sm text-stone-500 leading-relaxed mb-8">
-            Su orden ha sido enviada a nuestra cocina. En breve uno de nuestros anfitriones se acercará a su mesa.
+            Su orden ha sido enviada a nuestra cocina. En breve uno de nuestros
+            anfitriones se acercará a su mesa.
           </p>
           <button
             onClick={() => setSent(false)}
@@ -153,22 +172,20 @@ export default function MenuPage() {
     );
   }
 
-  /* --- Carta principal --- */
   return (
     <div className="min-h-screen bg-cream pb-32">
-      {/* Header */}
       <header className="border-b border-stone-200 bg-cream">
         <div className="max-w-3xl mx-auto px-6 py-10 text-center">
           <div className="text-[10px] tracking-[0.4em] uppercase text-gold mb-3">
             Mesa {mesa}
           </div>
           <h1 className="font-serif text-4xl text-ink leading-tight">
-            {MENU.restaurante?.nombre || 'Carta'}
+            {MENU.restaurante?.nombre || "Carta"}
           </h1>
           <div className="flex items-center justify-center gap-3 mt-3">
             <span className="h-px w-8 bg-gold/50" />
             <p className="text-[10px] tracking-[0.3em] uppercase text-stone-500">
-              {MENU.restaurante?.lema || 'Selección del chef'}
+              {MENU.restaurante?.lema || "Selección del chef"}
             </p>
             <span className="h-px w-8 bg-gold/50" />
           </div>
@@ -184,8 +201,8 @@ export default function MenuPage() {
               onClick={() => scrollToCat(cat.nombre)}
               className={`text-[11px] tracking-[0.25em] uppercase whitespace-nowrap py-2 border-b transition-all duration-300 ${
                 activeCat === cat.nombre
-                  ? 'border-gold text-ink'
-                  : 'border-transparent text-stone-400 hover:text-ink'
+                  ? "border-gold text-ink"
+                  : "border-transparent text-stone-400 hover:text-ink"
               }`}
             >
               {cat.nombre}
@@ -219,7 +236,7 @@ export default function MenuPage() {
                       loading="lazy"
                       className="w-full h-full object-cover transition-transform duration-900 ease-out group-hover:scale-105"
                       onError={(e) => {
-                        e.currentTarget.style.display = 'none';
+                        e.currentTarget.style.display = "none";
                       }}
                     />
                     {p.destacado && (
@@ -249,7 +266,7 @@ export default function MenuPage() {
                       ))}
                       {p.alergenos?.length > 0 && (
                         <span className="text-red-700/60">
-                          Alérgenos: {p.alergenos.join(' · ')}
+                          Alérgenos: {p.alergenos.join(" · ")}
                         </span>
                       )}
                     </div>
@@ -279,11 +296,9 @@ export default function MenuPage() {
           <div className="max-w-3xl mx-auto px-5 py-4 flex items-center justify-between">
             <div>
               <div className="text-[10px] tracking-[0.3em] uppercase text-cream/60 mb-0.5">
-                {count} {count === 1 ? 'plato' : 'platos'}
+                {count} {count === 1 ? "plato" : "platos"}
               </div>
-              <div className="font-serif text-2xl">
-                S/ {total.toFixed(2)}
-              </div>
+              <div className="font-serif text-2xl">S/ {total.toFixed(2)}</div>
             </div>
             <button
               onClick={() => setCartOpen(true)}
@@ -328,7 +343,10 @@ export default function MenuPage() {
               ) : (
                 <div className="space-y-6">
                   {items.map(({ plato, cantidad, notas }) => (
-                    <div key={plato.id} className="pb-6 border-b border-stone-200 last:border-0">
+                    <div
+                      key={plato.id}
+                      className="pb-6 border-b border-stone-200 last:border-0"
+                    >
                       <div className="flex justify-between items-start gap-3 mb-2">
                         <h4 className="font-serif text-lg text-ink leading-tight">
                           {plato.nombre}
@@ -344,7 +362,9 @@ export default function MenuPage() {
                         >
                           −
                         </button>
-                        <span className="text-sm w-6 text-center font-medium">{cantidad}</span>
+                        <span className="text-sm w-6 text-center font-medium">
+                          {cantidad}
+                        </span>
                         <button
                           onClick={() => addToCart(plato)}
                           className="w-7 h-7 border border-stone-300 text-ink text-sm hover:bg-ink hover:text-cream transition"
@@ -366,8 +386,12 @@ export default function MenuPage() {
 
             <div className="px-6 py-6 border-t border-stone-200 bg-cream">
               <div className="flex justify-between items-baseline mb-1">
-                <span className="text-[10px] tracking-[0.3em] uppercase text-stone-500">Total</span>
-                <span className="font-serif text-2xl text-ink">S/ {total.toFixed(2)}</span>
+                <span className="text-[10px] tracking-[0.3em] uppercase text-stone-500">
+                  Total
+                </span>
+                <span className="font-serif text-2xl text-ink">
+                  S/ {total.toFixed(2)}
+                </span>
               </div>
               <p className="text-[10px] tracking-wider text-stone-400 mb-4">
                 Precio referencial. El cobro se realiza en mesa.
@@ -377,7 +401,7 @@ export default function MenuPage() {
                 disabled={count === 0 || sending}
                 className="w-full bg-ink text-cream text-[11px] tracking-[0.3em] uppercase py-4 hover:bg-gold hover:text-ink disabled:opacity-40 transition-colors duration-300"
               >
-                {sending ? 'Enviando…' : 'Enviar a cocina'}
+                {sending ? "Enviando…" : "Enviar a cocina"}
               </button>
             </div>
           </div>
